@@ -1,0 +1,29 @@
+﻿@model TaskMVC.Models.Appointment
+
+@{
+    ViewData["Title"] = "Complete Appointment";
+}
+
+<h1>Complete Appointment with @Model.Doctor.Name</h1>
+
+<form asp-action="Complete" asp-controller="Appointment" method="post">
+    <input type="hidden" asp-for="DoctorId" />
+
+    <div class="form-group">
+        <label asp-for="Patient.Name">Patient Name:</label>
+        <input asp-for="Patient.Name" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="AppointmentDate">Appointment Date:</label>
+        <input asp-for="AppointmentDate" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Appointment Time:</label>
+        <input asp-for="AppointmentDate" type="time" class="form-control" />
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Complete Appointment</button>
+</form>

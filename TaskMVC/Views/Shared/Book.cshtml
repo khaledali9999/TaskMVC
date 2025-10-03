@@ -1,0 +1,30 @@
+﻿@{
+    var doctor = ViewBag.Doctor;
+}
+
+<h1>Book Appointment with @doctor.Name</h1>
+
+<form asp-action="Book" method="post">
+    <input type="hidden" name="doctorId" value="@doctor.Id" />
+
+    <div class="mb-3">
+        <label for="patientName" class="form-label">Patient Name</label>
+        <input type="text" name="patientName" id="patientName" class="form-control" placeholder="Enter patient name" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="appointmentDate" class="form-label">Appointment Date</label>
+        <input type="datetime-local" name="appointmentDate" id="appointmentDate" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-success">Book Appointment</button>
+</form>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger mt-3">@TempData["Error"]</div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success mt-3">@TempData["Success"]</div>
+}

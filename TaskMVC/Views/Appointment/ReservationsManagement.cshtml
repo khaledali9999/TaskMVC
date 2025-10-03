@@ -1,0 +1,29 @@
+﻿@model IEnumerable<TaskMVC.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Reservations Management";
+}
+
+<h1>Reservations Management</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Doctor Name</th>
+            <th>Patient Name</th>
+            <th>Appointment Date</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Doctor?.Name</td>
+                <td>@item.Patient?.Name</td>
+                <td>@item.AppointmentDate.ToShortDateString()</td>
+                
+            </tr>
+        }
+    </tbody>
+</table>
